@@ -680,23 +680,6 @@ export default function Kpi({ ctx }) {
       )}
 
 
-      {/* Evolución de lo que este seleccionado en el ranking de arriba. */}
-      <HistoricoLinea
-        mensual={mensualArea}
-        periodoActivo={filtros.periodo}
-        esAcumulado={esAcumulado}
-        title={rutaEvolutivo.length ? `Evolución de ${rutaEvolutivo.join(' › ')}` : 'Evolución del contrato'}
-        subtitle={
-          areaSel
-            ? 'Consumo mes a mes de esta área dentro de la gerencia elegida. Quitá el área para ver la gerencia completa.'
-            : gerenciaActiva
-              ? 'Consumo mes a mes de esta gerencia. Elegí un área en el ranking de abajo para bajar un nivel más.'
-              : 'Consolidado de todas las gerencias. Clic en una barra del gráfico de gerencias para bajar un nivel.'
-        }
-        etiqueta={rutaEvolutivo.length ? rutaEvolutivo[rutaEvolutivo.length - 1] : 'todo el contrato'}
-        vacio="No hay consumo registrado en ningún periodo para esta selección."
-      />
-
       {/* 8 · Usuarios: top general, o solo los del área elegida arriba. */}
       <Card
         title={areaElegida ? `Usuarios de ${titulo(areaElegida.area)}` : 'Consumo por usuario · ranking general'}
@@ -818,6 +801,22 @@ export default function Kpi({ ctx }) {
         </Nota>
       </Card>
 
+      {/* Evolución de lo que este seleccionado en el ranking de arriba. */}
+      <HistoricoLinea
+        mensual={mensualArea}
+        periodoActivo={filtros.periodo}
+        esAcumulado={esAcumulado}
+        title={rutaEvolutivo.length ? `Evolución de ${rutaEvolutivo.join(' › ')}` : 'Evolución del contrato'}
+        subtitle={
+          areaSel
+            ? 'Consumo mes a mes de esta área dentro de la gerencia elegida. Quitá el área para ver la gerencia completa.'
+            : gerenciaActiva
+              ? 'Consumo mes a mes de esta gerencia. Elegí un área en el ranking de abajo para bajar un nivel más.'
+              : 'Consolidado de todas las gerencias. Clic en una barra del gráfico de gerencias para bajar un nivel.'
+        }
+        etiqueta={rutaEvolutivo.length ? rutaEvolutivo[rutaEvolutivo.length - 1] : 'todo el contrato'}
+        vacio="No hay consumo registrado en ningún periodo para esta selección."
+      />
       {usuarioModal && (
         <ModalTrabajos
           key={usuarioModal.usuario}
